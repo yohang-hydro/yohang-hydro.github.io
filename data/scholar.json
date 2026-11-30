@@ -1,9 +1,9 @@
 {
-  "updated": "2026-11-03",
+  "updated": "2026-11-30",
   "profileUrl": "https://scholar.google.com/citations?user=lvwCoy8AAAAJ&hl=en",
   "publications": 49,
-  "citations": 671,
-  "hIndex": 14,
+  "citations": 691,
+  "hIndex": 15,
   "i10Index": 16,
   "citationsByYear": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "year": 2023,
-      "citations": 78
+      "citations": 79
     },
     {
       "year": 2024,
@@ -28,11 +28,11 @@
     },
     {
       "year": 2025,
-      "citations": 207
+      "citations": 206
     },
     {
       "year": 2026,
-      "citations": 226
+      "citations": 245
     }
   ],
   "publicationsByYear": [
@@ -71,8 +71,8 @@
   ],
   "snapshots": [
     {
-      "date": "2026-11-03",
-      "citations": 671,
+      "date": "2026-11-30",
+      "citations": 691,
       "publications": 49
     }
   ]
