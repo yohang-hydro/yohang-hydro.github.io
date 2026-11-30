@@ -1,180 +1,160 @@
 /* ============================================
-   MOBILE NAVIGATION TOGGLE - 移动端导航切换
+   PUBLICATIONS PAGE - 论文页脚本
+   只在 Publications 页引用。
+   论文列表来自 data/publications.json，轨迹图来自 data/scholar.json。
    ============================================ */
 
-// 等待DOM加载完成后执行
 document.addEventListener('DOMContentLoaded', function() {
-    // 获取汉堡菜单按钮和导航菜单元素
-    const hamburger = document.querySelector('.hamburger');
-    const navMenu = document.querySelector('.nav-menu');
-
-    // 汉堡菜单点击事件：切换移动端导航菜单的显示/隐藏
-    hamburger.addEventListener('click', function() {
-        hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active');
-    });
-
-    // 点击导航链接时关闭移动端菜单
-    document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-    }));
-
     /* ============================================
-       SMOOTH SCROLLING - 平滑滚动效果
+       PUBLICATIONS - 论文与会议列表
+       仅 Publications 页。条目在 data/publications.json。
+       作者写成一句话；Zhang, Y. 在这里加粗，corresponding 为 true 时加上 *。
+       读不到 JSON 时保留页面上的占位，不画出空列表。
        ============================================ */
-    
-    // 为所有锚点链接添加平滑滚动效果
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                // 计算header高度，用于偏移
-                const headerHeight = document.querySelector('.header')?.offsetHeight || 70;
-                const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
-                
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-
-    /* ============================================
-       HEADER SCROLL EFFECT - 头部滚动效果
-       ============================================ */
-    
-    // 添加头部滚动效果：滚动时改变背景透明度和模糊效果
-    window.addEventListener('scroll', function() {
-        const header = document.querySelector('.header');
-        if (window.scrollY > 100) {
-            // 滚动超过100px时：半透明背景 + 模糊效果
-            header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
-            header.style.backdropFilter = 'blur(10px)';
-        } else {
-            // 滚动小于100px时：恢复原始样式
-            header.style.backgroundColor = '#fff';
-            header.style.backdropFilter = 'none';
-        }
-    });
-
-    /* ============================================
-       PUBLICATION COUNTS - 出版物计数
-       ============================================ */
-    
-    // 统计每一年份的出版物数量（独立于publicationSummary检查）
-    const yearLinks = document.querySelectorAll('a[href^="#year-"]');
-    yearLinks.forEach(link => {
-        const yearId = link.getAttribute('href').substring(1); // 去掉 #
-        const yearHeader = document.getElementById(yearId);
-        if (yearHeader) {
-            // 找到该年份下的所有 citation-item
-            const yearGroup = yearHeader.nextElementSibling;
-            if (yearGroup && yearGroup.classList.contains('publications-year-group')) {
-                const count = yearGroup.querySelectorAll('.citation-item').length;
-                // 更新链接文本，例如 "2025 (3)"
-                const originalText = link.textContent;
-                const yearMatch = originalText.match(/^\d{4}/);
-                if (yearMatch) {
-                    link.textContent = `${yearMatch[0]} (${count})`;
-                }
-            }
-        }
-    });
-    
-    // 统计出版物数量（仅当在publications页面时执行）
     const publicationSummary = document.getElementById('publication-summary');
     if (publicationSummary) {
-        // 只统计期刊出版物（排除会议论文）
-        // 找到"Journal Publications"和"Conferences & Talks"之间的出版物
-        const journalPublications = document.querySelector('.publications-by-year:not(.conferences-layout)');
-        
-        let totalPapers = 0;
-        let firstAuthorCount = 0;
-        const journalCounts = {}; // 用于统计每个期刊的数量
-        
-        if (journalPublications) {
-            // 统计所有期刊出版物的数量
-            const citationItems = journalPublications.querySelectorAll('.citation-item');
-            totalPapers = citationItems.length;
-            
-            // 统计第一作者或通讯作者的数量，以及每个期刊的数量
-            citationItems.forEach(item => {
-                const citationText = item.querySelector('.citation-text');
-                if (citationText) {
-                    const text = citationText.innerHTML;
-                    // 检查是否以 "Zhang, Y." 开头（第一作者）
-                    // 或者包含 "Zhang, Y.*"（通讯作者）
-                    if (text.trim().startsWith('<span class="author-name">Zhang, Y.</span>') || 
-                        text.includes('<span class="author-name">Zhang, Y.<sup>*</sup></span>')) {
-                        firstAuthorCount++;
-                    }
-                    
-                    // 提取期刊名称（在 <em> 标签内）
-                    const journalMatch = text.match(/<em>([^<]+)<\/em>/);
-                    if (journalMatch) {
-                        let journalName = journalMatch[1].trim();
-                        
-                        // 自动替换期刊名称中的 & 为 and（统一样式）
-                        journalName = journalName.replace(/&/g, 'and');
-                        
-                        journalCounts[journalName] = (journalCounts[journalName] || 0) + 1;
-                    }
-                }
-            });
-        }
-        
-        // 更新页面中的数字
-        const totalPapersElement = document.getElementById('total-papers');
-        const firstAuthorPapersElement = document.getElementById('first-author-papers');
-        
-        if (totalPapersElement) {
-            totalPapersElement.textContent = totalPapers;
-        }
-        if (firstAuthorPapersElement) {
-            firstAuthorPapersElement.textContent = firstAuthorCount;
-        }
-        
-        // 更新期刊列表
-         const journalListElement = document.getElementById('journal-list');
-         if (journalListElement) {
-             // 高影响力期刊在前；组内按论文数量从多到少，数量相同则按名称字母顺序
-             const highImpactJournals = new Set([
-                'WIREs Water',
-                'Geophysical Research Letters',
-                'Water Resources Research',
-                'Journal of Hydrology',
-                'Hydrology and Earth System Sciences',
-                'Environmental Modelling and Software',
-                'Journal of Hydrometeorology',
-                'Science of The Total Environment',
-                'Earth and Space Science'
-             ]);
+        const escapeHtml = value => String(value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
 
-             const allJournals = Object.entries(journalCounts)
-                 .map(([name, count]) => ({ name, count }))
-                 .sort((a, b) => {
-                     const aHigh = highImpactJournals.has(a.name) ? 0 : 1;
-                     const bHigh = highImpactJournals.has(b.name) ? 0 : 1;
-                     if (aHigh !== bHigh) {
-                         return aHigh - bHigh;
-                     }
-                     if (b.count !== a.count) {
-                         return b.count - a.count;
-                     }
-                     return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
-                 });
-             
-             // 格式化并显示
-             const formattedJournals = allJournals
-                 .map(item => `<em>${item.name}</em> (${item.count})`);
-             
-             journalListElement.innerHTML = formattedJournals.join(', ') + '.';
-         }
+        // 只标出第一次出现的 Zhang, Y.，星号放在名字里面
+        const highlightAuthor = (authors, corresponding) => {
+            const marked = corresponding
+                ? '<span class="author-name">Zhang, Y.<sup>*</sup></span>'
+                : '<span class="author-name">Zhang, Y.</span>';
+            return escapeHtml(authors).replace('Zhang, Y.', marked);
+        };
+
+        // 按 JSON 里的先后分组，不重新排序
+        const groupByYear = items => {
+            const order = [];
+            const groups = new Map();
+            items.forEach(item => {
+                const year = Number(item.year);
+                if (!groups.has(year)) {
+                    groups.set(year, []);
+                    order.push(year);
+                }
+                groups.get(year).push(item);
+            });
+            return order.map(year => ({ year, items: groups.get(year) }));
+        };
+
+        const journalItem = item => {
+            const authors = highlightAuthor(item.authors, item.corresponding);
+            const doi = escapeHtml(item.doi);
+            return `<div class="citation-item"><span class="citation-number"></span><span class="citation-text">${authors} (${Number(item.year)}). ${escapeHtml(item.title)}. <em>${escapeHtml(item.journal)}</em>, ${escapeHtml(item.details)}. <a href="${doi}" target="_blank" class="doi-link">${doi}</a></span></div>`;
+        };
+
+        const talkItem = item => {
+            const authors = highlightAuthor(item.authors, false);
+            const kind = item.kind ? ` <em>${escapeHtml(item.kind)}</em>` : '';
+            return `<div class="citation-item"><span class="citation-number"></span><span class="citation-text">${authors}: ${escapeHtml(item.title)}, <em>${escapeHtml(item.venue)}</em>, ${escapeHtml(item.details)}.${kind}</span></div>`;
+        };
+
+        const yearSections = (groups, renderItem, withId) => groups.map(group =>
+            `<h3 class="year-header"${withId ? ` id="year-${group.year}"` : ''}>${group.year}</h3><div class="publications-year-group">${group.items.map(renderItem).join('')}</div>`
+        ).join('');
+
+        fetch('../data/publications.json')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Publications are unavailable');
+                }
+                return response.json();
+            })
+            .then(data => {
+                const journals = Array.isArray(data.journals) ? data.journals : [];
+                const talks = Array.isArray(data.talks) ? data.talks : [];
+                const journalGroups = groupByYear(journals);
+                const talkGroups = groupByYear(talks);
+
+                const yearNav = document.getElementById('publication-years');
+                if (yearNav) {
+                    yearNav.innerHTML = journalGroups.map(group =>
+                        `<a href="#year-${group.year}" style="color: #2c5aa0; text-decoration: none; margin: 0 0.5rem;">${group.year} (${group.items.length})</a>`
+                    ).join(' | ');
+                }
+
+                const journalRoot = document.getElementById('journal-publications');
+                if (journalRoot) {
+                    journalRoot.innerHTML = yearSections(journalGroups, journalItem, true);
+                }
+                const talkRoot = document.getElementById('conference-talks');
+                if (talkRoot) {
+                    talkRoot.innerHTML = yearSections(talkGroups, talkItem, false);
+                }
+
+                const updated = document.getElementById('last-updated-date');
+                if (updated && data.updated) {
+                    updated.textContent = data.updated;
+                }
+
+                // 第一作者看作者串是否以 Zhang, Y. 开头；通讯作者看 corresponding
+                let firstAuthorCount = 0;
+                const journalCounts = {};
+                journals.forEach(item => {
+                    const authors = String(item.authors).trim();
+                    if (authors.startsWith('Zhang, Y.') || item.corresponding) {
+                        firstAuthorCount += 1;
+                    }
+                    const name = String(item.journal).replace(/&/g, 'and').trim();
+                    journalCounts[name] = (journalCounts[name] || 0) + 1;
+                });
+
+                const totalPapersElement = document.getElementById('total-papers');
+                const firstAuthorPapersElement = document.getElementById('first-author-papers');
+                if (totalPapersElement) {
+                    totalPapersElement.textContent = journals.length;
+                }
+                if (firstAuthorPapersElement) {
+                    firstAuthorPapersElement.textContent = firstAuthorCount;
+                }
+
+                const journalListElement = document.getElementById('journal-list');
+                if (journalListElement) {
+                    // 高影响力期刊在前；组内按论文数量从多到少，数量相同则按名称字母顺序
+                    const highImpactJournals = new Set([
+                        'WIREs Water',
+                        'Geophysical Research Letters',
+                        'Water Resources Research',
+                        'Journal of Hydrology',
+                        'Hydrology and Earth System Sciences',
+                        'Environmental Modelling and Software',
+                        'Journal of Hydrometeorology',
+                        'Science of The Total Environment',
+                        'Earth and Space Science'
+                    ]);
+                    const allJournals = Object.entries(journalCounts)
+                        .map(([name, count]) => ({ name, count }))
+                        .sort((a, b) => {
+                            const aHigh = highImpactJournals.has(a.name) ? 0 : 1;
+                            const bHigh = highImpactJournals.has(b.name) ? 0 : 1;
+                            if (aHigh !== bHigh) {
+                                return aHigh - bHigh;
+                            }
+                            if (b.count !== a.count) {
+                                return b.count - a.count;
+                            }
+                            return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
+                        });
+                    journalListElement.innerHTML = allJournals
+                        .map(item => `<em>${escapeHtml(item.name)}</em> (${item.count})`)
+                        .join(', ') + '.';
+                }
+            })
+            .catch(() => {});
     }
 
+    /* ============================================
+       SCHOLAR TRAJECTORY - 引用与论文轨迹图
+       仅 Publications 页（#scholar-panel）。
+       数据来自 data/scholar.json；读不到就保持面板隐藏。
+       ============================================ */
+
+    // 纵轴大约 4 个刻度，步长取 1、2、5、10 的数量级，最大值向上取整到这个步长
     function scholarAxisScale(maxValue) {
         const rough = Math.max(maxValue, 1) / 4;
         const power = 10 ** Math.floor(Math.log10(rough));
@@ -188,6 +168,7 @@ document.addEventListener('DOMContentLoaded', function() {
         return { max, values };
     }
 
+    // 引用用方点，论文用菱形点
     function scholarSquare(x, y, size, className) {
         const half = size / 2;
         return `<rect class="${className}" x="${(x - half).toFixed(1)}" y="${(y - half).toFixed(1)}" width="${size}" height="${size}"></rect>`;
@@ -198,11 +179,14 @@ document.addEventListener('DOMContentLoaded', function() {
         return `<polygon class="${className}" points="${x.toFixed(1)},${(y - half).toFixed(1)} ${(x + half).toFixed(1)},${y.toFixed(1)} ${x.toFixed(1)},${(y + half).toFixed(1)} ${(x - half).toFixed(1)},${y.toFixed(1)}"></polygon>`;
     }
 
+    // 月度快照的横坐标：年份刻度对准年中，1 月在刻度左侧，12 月在右侧
     function scholarMonthPosition(date) {
         const [year, month] = String(date).split('-').map(Number);
         return year + (month - 6.5) / 12;
     }
 
+    // 画一个面板。某年已有月度快照时不再画该年的年度点，避免同一年两个点。
+    // 面积从折线两端垂到 0 基线。年份数字只画在下方面板（showYears）。
     function scholarSeriesChart(points, series) {
         const width = 700;
         const height = series.showYears ? 148 : 118;
@@ -213,6 +197,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const plotted = [];
         const yearsWithSnapshots = new Set(snapshots.map(item => Number(String(item.date).slice(0, 4))));
         points.forEach(point => {
+            // 这一年已有月度快照，跳过年度点
             if (yearsWithSnapshots.has(point.year)) {
                 return;
             }
@@ -247,6 +232,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const line = plotted
             .map(point => `${xAt(point.x).toFixed(1)},${yAt(point.value).toFixed(1)}`)
             .join(' ');
+        // 左端落到基线，沿折线走到右端，再回到基线
         const baseline = yAt(0).toFixed(1);
         const area = plotted.length
             ? `${xAt(plotted[0].x).toFixed(1)},${baseline} ${line} ${xAt(plotted[plotted.length - 1].x).toFixed(1)},${baseline}`
@@ -279,6 +265,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </svg>`;
     }
 
+    // 上图累计引用（不画年份），下图累计论文（画年份），两图共用同一横轴
     function scholarTrajectoryCharts(points, snapshots) {
         const citations = scholarSeriesChart(points, {
             key: 'citations',
@@ -303,6 +290,7 @@ document.addEventListener('DOMContentLoaded', function() {
         return citations + publications;
     }
 
+    // 点上方显示数值，并画一条穿过上下两图的虚线；虚线停在底部年份标签之上
     function scholarShowTip(chart, point) {
         let tip = chart.querySelector('.scholar-tooltip');
         if (!tip) {
@@ -323,6 +311,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const panels = chart.querySelectorAll('.scholar-line');
         const first = panels[0].getBoundingClientRect();
         const last = panels[panels.length - 1].getBoundingClientRect();
+        // 下方面板底部 24/148 是年份标签区
         const yearBand = last.height * (24 / 148);
         const center = mark.left + mark.width / 2 - host.left;
         tip.textContent = point.getAttribute('data-tip');
@@ -335,6 +324,7 @@ document.addEventListener('DOMContentLoaded', function() {
         guide.hidden = false;
     }
 
+    // 指针移到相邻点时直接换提示，离开所有点才隐藏
     function scholarHideTip(chart, next) {
         if (next && next.closest && next.closest('.scholar-point')) {
             scholarShowTip(chart, next.closest('.scholar-point'));
@@ -373,6 +363,12 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    /* --------------------------------------------
+       Load scholar.json - 读取并显示轨迹图
+       citationsByYear / publicationsByYear 是当年新增，这里累加成累计值。
+       引用从有记录的年份才开始，更早的年份留空，折线不会从 0 画起。
+       snapshots 已是累计总数，按日期插到对应月份。
+       -------------------------------------------- */
     const scholarPanel = document.getElementById('scholar-panel');
     if (scholarPanel) {
         fetch('../data/scholar.json')
@@ -428,35 +424,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     `Output trajectory, including papers not listed on this page. Update ${updatedLabel}.`;
                 scholarPanel.hidden = false;
             })
+            // 读取失败时不显示面板，页面其余部分照常
             .catch(() => {});
-    }
-
-    const visitorMap = document.querySelector('.visitor-map-item');
-    if (visitorMap) {
-        const disarmVisitorMap = () => {
-            const link = visitorMap.querySelector('#mapmyvisitors-widget');
-            if (!link) {
-                return;
-            }
-            if (link.hasAttribute('href')) {
-                link.removeAttribute('href');
-            }
-            if (link.hasAttribute('target')) {
-                link.removeAttribute('target');
-            }
-        };
-        visitorMap.addEventListener('click', event => {
-            if (event.target.closest('#mapmyvisitors-widget')) {
-                event.preventDefault();
-            }
-        });
-        const visitorMapObserver = new MutationObserver(disarmVisitorMap);
-        visitorMapObserver.observe(visitorMap, {
-            childList: true,
-            subtree: true,
-            attributes: true,
-            attributeFilter: ['href', 'target'],
-        });
-        disarmVisitorMap();
     }
 });

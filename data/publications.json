@@ -1,0 +1,266 @@
+{
+  "updated": "October 31, 2026",
+  "journals": [
+    {
+      "year": 2027,
+      "authors": "Zhang, Y., Wang, Q. J., Frost, A. J., Pudashine, J., Trewin, B., Velasco-Forero, C., et al.",
+      "title": "When radar and hourly gauges are scarce: Sharpening gridded precipitation estimates using daily observations",
+      "journal": "Atmospheric Research",
+      "details": "345, 109368",
+      "doi": "https://doi.org/10.1016/j.atmosres.2026.109368"
+    },
+    {
+      "year": 2026,
+      "authors": "Zhang, Y., Wang, Q. J., Frost, A. J., Pudashine, J., Trewin, B., Velasco-Forero, C., et al.",
+      "title": "Design and trial implementation of a continental-scale, kilometre-resolution hourly precipitation analysis for Australia using satellite, radar and gauges",
+      "journal": "Hydrology and Earth System Sciences",
+      "details": "30(21), 6701–6730",
+      "doi": "https://doi.org/10.5194/hess-30-6701-2026"
+    },
+    {
+      "year": 2026,
+      "authors": "Zhang, Y., Wang, Q. J., Frost, A. J., Pudashine, J., Trewin, B., Velasco-Forero, C., et al.",
+      "title": "A localisation strategy for scalable and efficient multi-source precipitation blending at high resolutions over large domains",
+      "journal": "Journal of Hydrology",
+      "details": "677, 135831",
+      "doi": "https://doi.org/10.1016/j.jhydrol.2026.135831"
+    },
+    {
+      "year": 2026,
+      "authors": "Zhu, M., Shen, Z., Zhang, Y., Wu, H., Ding, M., and Yong, B.",
+      "title": "Integrating error decomposition and feature-based diagnosis for multi-source precipitation estimates in the Yangtze River Basin",
+      "journal": "Journal of Hydrology: Regional Studies",
+      "details": "67, 103882",
+      "doi": "https://doi.org/10.1016/j.ejrh.2026.103882"
+    },
+    {
+      "year": 2026,
+      "authors": "Xie, J., Zhang, Y., Lyu, H., Wang, Q. J., Fu, S., & Zhang, C.",
+      "title": "Unlocking full-domain flood inundation prediction from sparse point supervision in deep-learning models",
+      "journal": "Water Research",
+      "details": "308, 126760",
+      "doi": "https://doi.org/10.1016/j.watres.2026.126760"
+    },
+    {
+      "year": 2025,
+      "authors": "Srikanthan, R., Wang, Q. J., & Zhang, Y.",
+      "title": "Use of regional sensitivity analysis for diagnosing parsimony of models: A water model case study",
+      "journal": "Environmental Modelling and Software",
+      "details": "195, 106727",
+      "doi": "https://doi.org/10.1016/j.envsoft.2025.106727"
+    },
+    {
+      "year": 2025,
+      "authors": "Zhang, Y., Wang, Q. J., Frost, A. J., Trewin, B., Pudashine, J., Velasco-Forero, C., et al.",
+      "title": "Advancing High-Resolution Precipitation Analysis for Operational Hydrological Applications in Australia: Data Sources, Methodologies, and Recommendations",
+      "journal": "WIREs Water",
+      "details": "12(5), e70037",
+      "doi": "https://doi.org/10.1002/wat2.70037"
+    },
+    {
+      "year": 2025,
+      "authors": "Zhang, Y., Ye, A., Li, J., Nguyen, P., Analui, B., Hsu, K., & Sorooshian, S.",
+      "title": "Improve streamflow simulations by combining machine learning pre-processing and post-processing",
+      "journal": "Journal of Hydrology",
+      "details": "132904",
+      "doi": "https://doi.org/10.1016/j.jhydrol.2025.132904"
+    },
+    {
+      "year": 2025,
+      "authors": "Chen, X., Zhang, Y., Cao, K., Li, D., & Wu, Q.",
+      "title": "Improving PM2.5 simulations using LSTM: a study on spatiotemporal generalization",
+      "journal": "Atmospheric Pollution Research",
+      "details": "16(11), 102647",
+      "doi": "https://doi.org/10.1016/j.apr.2025.102647"
+    },
+    {
+      "year": 2025,
+      "authors": "Li, Q., Ye, A., Nath, R., Zhang, Y., & Zhou, J.",
+      "title": "The global drought-sensitive areas will expand in the future",
+      "journal": "Ecological Indicators",
+      "details": "178, 113838",
+      "doi": "https://doi.org/10.1016/j.ecolind.2025.113838"
+    },
+    {
+      "year": 2025,
+      "authors": "Chen, X., Zhang, Y., Ye, A., Li, J., Hsu, K., and Sorooshian, S.",
+      "corresponding": true,
+      "title": "Fine-tuning long short-term memory models for seamless transition in hydrological modelling: From pre-training to post-application",
+      "journal": "Environmental Modelling and Software",
+      "details": "106350",
+      "doi": "https://doi.org/10.1016/j.envsoft.2025.106350"
+    },
+    {
+      "year": 2025,
+      "authors": "Zhu, Y., Ye, A., Zhang, Y.",
+      "title": "Water body seasonality reveals the dominant role of human activity across the Yangtze River Basin in China",
+      "journal": "Journal of Hydrology",
+      "details": "132759",
+      "doi": "https://doi.org/10.1016/j.jhydrol.2025.132759"
+    },
+    {
+      "year": 2024,
+      "authors": "Li, Q., Ye, A., Wada, Y., Zhang, Y., and Zhou, J.",
+      "title": "Climate change leads to an expansion of global drought-sensitive area",
+      "journal": "Journal of Hydrology",
+      "details": "632, 130874",
+      "doi": "https://doi.org/10.1016/j.jhydrol.2024.130874"
+    },
+    {
+      "year": 2023,
+      "authors": "Zhang, Y., Ye, A., Analui, B., Nguyen, P., Sorooshian, S., Hsu, K., and Wang, Y.",
+      "title": "Comparing quantile regression forest and mixture density long short-term memory models for probabilistic post-processing of satellite precipitation-driven streamflow simulations",
+      "journal": "Hydrology and Earth System Sciences",
+      "details": "27(24), 4529–4550",
+      "doi": "https://doi.org/10.5194/hess-27-4529-2023"
+    },
+    {
+      "year": 2023,
+      "authors": "Wang, Y., Ye, A., Zhang, Y., and Yang, F.",
+      "title": "The quantitative attribution of climate change to runoff increase over the Qinghai-Tibetan Plateau",
+      "journal": "Science of The Total Environment",
+      "details": "165326",
+      "doi": "https://doi.org/10.1016/j.scitotenv.2023.165326"
+    },
+    {
+      "year": 2022,
+      "authors": "Zhang, Y., Ye, A., Nguyen, P., Analui, B., Sorooshian, S., and Hsu, K.",
+      "title": "QRF4P-NRT: Probabilistic Post-Processing of Near-Real-Time Satellite Precipitation Estimates Using Quantile Regression Forests",
+      "journal": "Water Resources Research",
+      "details": "58(5), e2022WR032117",
+      "doi": "https://doi.org/10.1029/2022WR032117"
+    },
+    {
+      "year": 2022,
+      "authors": "Li, Q., Ye, A., Zhang, Y., Zhou, J.",
+      "title": "The Peer-To-Peer Type Propagation from Meteorological Drought to Soil Moisture Drought Occurs in Areas with Strong Land-Atmosphere Interaction",
+      "journal": "Water Resources Research",
+      "details": "58(9), e2022WR032846",
+      "doi": "https://doi.org/10.1029/2022WR032846"
+    },
+    {
+      "year": 2022,
+      "authors": "Zhu, Y., Ye, A., Zhang, Y.",
+      "title": "Changes of total and artificial water bodies in inland China over the past three decades",
+      "journal": "Journal of Hydrology",
+      "details": "128344",
+      "doi": "https://doi.org/10.1016/j.jhydrol.2022.128344"
+    },
+    {
+      "year": 2022,
+      "authors": "Xu, J., Gao, J., Liu, J., Tu, X., Zhang, Y.",
+      "title": "Assessment on spatiotemporal variations for minimum water consumption of vegetation in China based on constraint line method",
+      "journal": "Journal of Cleaner Production",
+      "details": "134680",
+      "doi": "https://doi.org/10.1016/j.jclepro.2022.134680"
+    },
+    {
+      "year": 2022,
+      "authors": "He, S., Guo, S., Zhang, J., Liu, Z., Cui, Z., Zhang, Y., and Zheng, Y.",
+      "title": "Multi-objective operation of cascade reservoirs based on short-term ensemble streamflow prediction",
+      "journal": "Journal of Hydrology",
+      "details": "127936",
+      "doi": "https://doi.org/10.1016/j.jhydrol.2022.127936"
+    },
+    {
+      "year": 2021,
+      "authors": "Zhang, Y., Ye, A., Nguyen, P., Analui, B., Sorooshian, S., and Hsu, K.",
+      "title": "New insights into error decomposition for precipitation products",
+      "journal": "Geophysical Research Letters",
+      "details": "48(17), e2021GL094092",
+      "doi": "https://doi.org/10.1029/2021GL094092"
+    },
+    {
+      "year": 2021,
+      "authors": "Zhang, Y., and Ye, A.",
+      "title": "Machine Learning for Precipitation Forecasts Postprocessing: Multimodel Comparison and Experimental Investigation",
+      "journal": "Journal of Hydrometeorology",
+      "details": "22(11), 3065-3085",
+      "doi": "https://doi.org/10.1175/JHM-D-21-0096.1"
+    },
+    {
+      "year": 2021,
+      "authors": "Zhang, Y., Ye, A., Nguyen, P., Analui, B., Sorooshian, S., and Hsu, K.",
+      "title": "Error Characteristics and Scale Dependence of Current Satellite Precipitation Estimates Products in Hydrological Modeling",
+      "journal": "Remote Sensing",
+      "details": "13(16), 3061",
+      "doi": "https://doi.org/10.3390/rs13163061"
+    },
+    {
+      "year": 2021,
+      "authors": "Zhang, Y., Ye, A., You, J., and Jing, X.",
+      "title": "Quantification of human and climate contributions to multi-dimensional hydrological alterations: A case study in the Upper Minjiang River, China",
+      "journal": "Journal of Geographical Sciences",
+      "details": "31(8), 1102-1122",
+      "doi": "https://doi.org/10.1007/s11442-021-1887-z"
+    },
+    {
+      "year": 2021,
+      "authors": "Li, H., Ye, A., Zhang, Y., and Zhao, W.",
+      "title": "Intercomparison and evaluation of multisource soil moisture products in China",
+      "journal": "Earth and Space Science",
+      "details": "8(10), e2021EA001845",
+      "doi": "https://doi.org/10.1029/2021EA001845"
+    }
+  ],
+
+
+  
+  "talks": [
+    {
+      "year": 2026,
+      "authors": "Zhang, Y.",
+      "title": "BRAIN - A national multi-source rainfall blending system for improving sub-daily rainfall estimates and hydroclimate applications",
+      "venue": "32nd Australian Meteorological and Oceanographic Society Conference (AMOS 2026)",
+      "details": "Hobart, 16-20 February 2026",
+      "kind": "Oral presentation"
+    },
+    {
+      "year": 2025,
+      "authors": "Zhang, Y.",
+      "title": "BRAIN: Building a national, hourly, kilometre-scale precipitation analysis product for Australia",
+      "venue": "26th International Congress on Modelling and Simulation (MODSIM 2025)",
+      "details": "Adelaide, 30 November-4 December 2025",
+      "kind": "Oral presentation"
+    },
+    {
+      "year": 2024,
+      "authors": "Zhang, Y.",
+      "title": "Multi-Source Precipitation Blending Review and BRAIN-OI Development",
+      "venue": "Hydrological Section Monthly Seminar",
+      "details": "Australian Bureau of Meteorology, Online, 4 December 2024",
+      "kind": "Oral presentation"
+    },
+    {
+      "year": 2024,
+      "authors": "Zhang, Y., Wang, Q., Frost, A., Pudashine, J., Trewin, B., Villiani, V., Velasco-Forero, C.",
+      "title": "Bias Correction and Error Characterisation of Himawari-8/9 Satellite Precipitation Product for Operational Hydrological Application in Australia",
+      "venue": "Hydrology and Water Resources Symposium 2024",
+      "details": "Engineers Australia, Melbourne, 18-21 November 2024",
+      "kind": "Oral presentation"
+    },
+    {
+      "year": 2024,
+      "authors": "Zhang, Y., Wang, Q., Frost, A., Pudashine, J., Trewin, B., Velasco-Forero, C.",
+      "title": "Advancing Precipitation Analysis for Operational Hydrological Applications: Data sources, Methodologies, and Recommendations",
+      "venue": "Hydrology and Water Resources Symposium 2024",
+      "details": "Engineers Australia, Melbourne, 18-21 November 2024",
+      "kind": "Oral presentation"
+    },
+    {
+      "year": 2021,
+      "authors": "Zhang, Y. and Ye, A.",
+      "title": "Improve short-term precipitation forecasts using numerical weather prediction model output and machine learning",
+      "venue": "EGU General Assembly 2021",
+      "details": "online, 19-30 Apr 2021, EGU21-4373",
+      "kind": "Oral presentation"
+    },
+    {
+      "year": 2021,
+      "authors": "Li, H., Ye, A., Zhang, Y., and Zhao, W.",
+      "title": "Evaluation of multiple soil moisture products using in-situ observations over China",
+      "venue": "EGU General Assembly 2021",
+      "details": "online, 19-30 Apr 2021, EGU21-14049"
+    }
+  ]
+}
